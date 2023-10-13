@@ -1,0 +1,2 @@
+{"timestamp":1693832760000,"rates":{"ADA":5.4,"AED":2.9}}
+{"timestamp":1693832760000,"rates":{"ADA":5.6,"AED":3.1}}

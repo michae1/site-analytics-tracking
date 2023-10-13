@@ -1,0 +1,13 @@
+Search bar, react component in site: make search, redirects to analytics page
+Api base (simple node.js + fastify)
+Site list storage in memory with search
+Search api + static json api + stats api (you have X searches left)
+Contact api
+Data preprocessor (command line converter) all json to per site JSON's
+IP + cookie tracking service/restriction middleware
+Basic FE styles
+User contact form
+Analytics except search
+
+
+Current: move settings in .env
