@@ -3,6 +3,7 @@ import { container } from "tsyringe";
 import Fastify, { FastifyInstance } from "fastify";
 import dotenv from "dotenv";
 import express from "@fastify/express";
+import cors from "@fastify/cors";
 import { SearchService } from "./services/searchService";
 import { TrackingService } from "./services/trackingService";
 
@@ -31,6 +32,7 @@ class Exchange {
         })
 
         await this.server.register(express)
+        await this.server.register(cors)
         this.server.use(require('./controllers/middlewares'))
         this.server.register(require('./controllers/search'), { prefix: '/api/search' })
         this.server.register(require('./controllers/analytics'), { prefix: '/api/analytics' })

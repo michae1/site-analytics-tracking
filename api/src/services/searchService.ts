@@ -9,6 +9,7 @@ export class SearchService {
     await this.storage.init()
   }
   public search(term: string): Site[] {
+    // TODO on empty search return top list (?)
     return this.storage.search(term)
   }
 }
