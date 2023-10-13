@@ -12,7 +12,7 @@ const filename = 'data.json'
 export class TrieStorage {
     protected data: Site[] = []
     protected file: string
-    private trie = new TrieSearch<Site>('name')
+    private trie = new TrieSearch<Site>('domain')
     constructor() {
         this.file = path.join(dir, filename)
     }
