@@ -8,6 +8,16 @@ IP + cookie tracking service/restriction middleware
 Basic FE styles
 User contact form
 Analytics except search
+add tests to endpoints
+add api for form save
+move settings in .env
 
 
-Current: move settings in .env
+form component
+
+(blocked) analytics page
+
+
+extra improvements
+rate limit
+eslint-plugin-security

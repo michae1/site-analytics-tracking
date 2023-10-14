@@ -1,9 +1,9 @@
 import { singleton } from "tsyringe";
-import { SyncStorage } from "../storage/sync-storage";
+import { StatsSyncStorage } from "../storage/stats-sync-storage";
 
 @singleton()
 export class TrackingService {
-  constructor(private storage: SyncStorage) {}
+  constructor(private storage: StatsSyncStorage) {}
   public async init() {
     await this.storage.init()
   }

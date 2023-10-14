@@ -9,10 +9,10 @@ export interface ISearchQuerystring {
 
 const searchService = container.resolve(SearchService)
 
-module.exports = async function (fastify: FastifyInstance, opts: any) {
+module.exports = async function (fastify: FastifyInstance) {
     fastify.get<{ Querystring: ISearchQuerystring }>('', {
             schema: searchSchema,
-        }, async (req, reply) => {
+        }, async (req) => {
       const { term } = req.query
       return term && searchService.search(term) || []
     })

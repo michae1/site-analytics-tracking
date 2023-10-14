@@ -10,10 +10,10 @@ export interface IAnalyticsQuerystring {
 
 const analyticsService = container.resolve(AnalyticsService)
 
-module.exports = async function (fastify: FastifyInstance, opts: any) {
+module.exports = async function (fastify: FastifyInstance) {
     fastify.get<{ Querystring: IAnalyticsQuerystring }>('', {
             schema: analyticsSchema,
-        }, async (req, reply) => {
+        }, async (req) => {
       const { site } = req.query
       return analyticsService.getStream(site!)
     })

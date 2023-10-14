@@ -9,7 +9,7 @@ const dir = process.env['DATA_DIR'] ?? './data'
 const filename = 'data.json'
 
 @singleton()
-export class TrieStorage {
+export class SitesTrieStorage {
     protected data: Site[] = []
     protected file: string
     private trie = new TrieSearch<Site>('domain')

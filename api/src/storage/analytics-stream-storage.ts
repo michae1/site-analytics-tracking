@@ -8,7 +8,7 @@ const dir = process.env['DATA_DIR'] ?? './data'
 
 
 @singleton()
-export class StreamStorage {
+export class AnalyticsStreamStorage {
     async get(site: string): Promise<ReadStream> {
       const filePath = path.join(dir, "analytics", `${site}.json`)
       const exists = await fs.access(filePath, fs.constants.F_OK).then(() => true).catch(() => false)

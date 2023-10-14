@@ -1,10 +1,10 @@
 import { singleton } from "tsyringe";
 import { Site } from "../models/site";
-import { TrieStorage } from "../storage/trie-storage";
+import { SitesTrieStorage } from "../storage/sites-trie-storage";
 
 @singleton()
 export class SearchService {
-  constructor(private storage: TrieStorage) {}
+  constructor(private storage: SitesTrieStorage) {}
   public async init() {
     await this.storage.init()
   }

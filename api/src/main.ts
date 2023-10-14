@@ -34,9 +34,10 @@ class Exchange {
         await this.server.register(express)
         await this.server.register(cors)
         this.server.use(require('./controllers/middlewares'))
-        this.server.register(require('./controllers/search'), { prefix: '/api/search' })
-        this.server.register(require('./controllers/analytics'), { prefix: '/api/analytics' })
-        this.server.register(require('./controllers/stats'), { prefix: '/api/stats' })
+        this.server.register(require('./controllers/searchController'), { prefix: '/api/search' })
+        this.server.register(require('./controllers/analyticsController'), { prefix: '/api/analytics' })
+        this.server.register(require('./controllers/statsController'), { prefix: '/api/stats' })
+        this.server.register(require('./controllers/contactController'), { prefix: '/api/contact' })
 
         this.server.listen({ port: 8080 }, (err, address) => {
             if (err) {

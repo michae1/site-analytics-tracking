@@ -8,7 +8,7 @@ const dir = process.env['DATA_DIR'] ?? './data'
 const filename = 'userStats.json'
 
 @singleton()
-export class SyncStorage {
+export class StatsSyncStorage {
     protected data: UserStats = {}
     protected file: string
     private syncTime = 10000
