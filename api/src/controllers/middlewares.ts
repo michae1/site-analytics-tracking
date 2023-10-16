@@ -12,7 +12,7 @@ module.exports = async function trialMiddleware (req: FastifyRequest, res: any, 
         return next()
     }
     const userId = req.ip
-    const usedRequests = trackingService.getUserRequests(userId)
+    const usedRequests = await trackingService.getUserRequests(userId)
     if (usedRequests >= MAX_REQUESTS) {
         return res.status(402).send("Requests limit exceeded")
     }

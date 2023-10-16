@@ -1,19 +1,21 @@
 import path from "path";
 import { singleton } from "tsyringe";
 import { UserStats } from "../models/user";
+import { IStatsStorage } from "./stats-storage-interface";
+import { Configuration } from "../services/configurationService";
 
 const { promises: fs } = require("fs");
 
-const dir = process.env['DATA_DIR'] ?? './data'
 const filename = 'userStats.json'
 
+
 @singleton()
-export class StatsSyncStorage {
+export class StatsSyncStorage implements IStatsStorage {
     protected data: UserStats = {}
     protected file: string
     private syncTime = 10000
-    constructor() {
-        this.file = path.join(dir, filename)
+    constructor(private configuration: Configuration) {
+        this.file = path.join(configuration.dataDir, filename)
     }
     async init() {
         await this.load()
@@ -42,11 +44,12 @@ export class StatsSyncStorage {
     updateAll(newData: UserStats) {
         this.data = newData
     }
-    getUserStats(id: string): number {
-        return this.data[id] || 0
+    async getUserStats(id: string): Promise<number> {
+        return Promise.resolve(this.data[id] || 0)
     }
-    increment(id: string): void {
-      this.data[id] = (this.data[id] || 0) +1
+    async increment(id: string): Promise<void> {
+      this.data[id] = (this.data[id] || 0) + 1
+      return Promise.resolve()
     }
 
 }

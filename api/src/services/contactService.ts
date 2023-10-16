@@ -7,7 +7,9 @@ export class ContactService {
   constructor(private contactsStorage: ContactsStorage) {
   }
   public async save(data: IContactData) {
-    console.log('saved', data)
     await this.contactsStorage.store(data)
+  }
+  public async get() {
+    return await this.contactsStorage.get()
   }
 }

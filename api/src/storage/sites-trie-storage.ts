@@ -2,10 +2,10 @@ import path from "path";
 import TrieSearch from 'trie-search';
 import { Site } from "../models/site";
 import { singleton } from "tsyringe";
+import { Configuration } from "../services/configurationService";
 
 const { promises: fs } = require("fs");
 
-const dir = process.env['DATA_DIR'] ?? './data'
 const filename = 'data.json'
 
 @singleton()
@@ -13,8 +13,8 @@ export class SitesTrieStorage {
     protected data: Site[] = []
     protected file: string
     private trie = new TrieSearch<Site>('domain')
-    constructor() {
-        this.file = path.join(dir, filename)
+    constructor(private configuration: Configuration) {
+        this.file = path.join(configuration.dataDir, filename)
     }
 
     async init() {

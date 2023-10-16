@@ -11,3 +11,15 @@ const contactBodyJsonSchema = {
 export const contactSchema = {
     body: contactBodyJsonSchema,
 }
+
+const authHeadersSchema = {
+    type: 'object',
+    properties: {
+        apikey: {type: 'string'}
+    },
+    required: ['apiKey']
+}
+
+export const guardedContactSchema = {
+    headers: authHeadersSchema
+}

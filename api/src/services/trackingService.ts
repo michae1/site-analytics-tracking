@@ -1,16 +1,16 @@
-import { singleton } from "tsyringe";
-import { StatsSyncStorage } from "../storage/stats-sync-storage";
+import { inject, singleton } from "tsyringe";
+import { IStatsStorage } from "../storage/stats-storage-interface";
 
 @singleton()
 export class TrackingService {
-  constructor(private storage: StatsSyncStorage) {}
+  constructor(@inject("StatsStorage") private storage: IStatsStorage) {console.log(storage)}
   public async init() {
     await this.storage.init()
   }
-  public trackUserRequest(id: string): void {
+  public trackUserRequest(id: string): Promise<void> {
     return this.storage.increment(id)
   }
-  public getUserRequests(id: string): number {
+  public getUserRequests(id: string): Promise<number> {
     return this.storage.getUserStats(id)
   }
 }

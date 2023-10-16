@@ -6,8 +6,22 @@ import express from "@fastify/express";
 import cors from "@fastify/cors";
 import { SearchService } from "./services/searchService";
 import { TrackingService } from "./services/trackingService";
+import { StatsRedisStorage } from "./storage/stats-redis-storage";
+import { StatsSyncStorage } from "./storage/stats-sync-storage";
 
 dotenv.config({ path: '.env.local' })
+
+const statsEngine = process.env['STATS_ENGINE']
+
+
+container.register("StatsStorage", {
+  useFactory: () => {
+    return statsEngine === "redis"
+      ? container.resolve(StatsRedisStorage)
+      : container.resolve(StatsSyncStorage)
+  },
+})
+
 
 
 class Exchange {
