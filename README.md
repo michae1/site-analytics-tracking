@@ -1,6 +1,6 @@
 # Site Analytics Tracking
 
-Fast and lightweight site search and analytics platform with IP-based rate limiting.
+Fast and lightweight freemium analytics platform. Search sites and view their analytics data with IP-based rate limiting (5 free views per user).
 
 ## Why It's Fast
 
