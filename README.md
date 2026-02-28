@@ -1,4 +1,4 @@
-# Adloox Analytics
+# Site Analytics Tracking
 
 Fast and lightweight site search and analytics platform with IP-based rate limiting.
 
